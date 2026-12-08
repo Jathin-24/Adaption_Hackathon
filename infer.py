@@ -2,7 +2,7 @@
 plus a LoRA adapter downloaded from Adaption.
 
 NOT TESTED by the author (no Hugging Face access in the authoring sandbox).
-Run on Colab (T4 GPU):
+Run on Colab (T4 GPU). If the session dies, rerun the SAME command: finished prompts are skipped.
 
   !pip -q install -U transformers peft accelerate bitsandbytes
   # baseline (untuned model, format instructions given as a system prompt):
@@ -27,6 +27,20 @@ def strip_thinking(text: str) -> str:
     return text.split("</think>")[-1].strip()  # also handles a dangling closing tag
 
 
+def done_ids(path: str) -> set:
+    """ids already written to the output file (so a restarted run skips them)."""
+    import os
+    ids = set()
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    ids.add(json.loads(line)["id"])
+                except Exception:
+                    pass  # a half-written last line is simply redone
+    return ids
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True)
@@ -35,7 +49,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--system-file", default=None)
     ap.add_argument("--load-4bit", action="store_true")
-    ap.add_argument("--batch-size", type=int, default=8)
+    ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--max-new-tokens", type=int, default=1400)
     ap.add_argument("--limit", type=int, default=None)
     a = ap.parse_args()
@@ -68,23 +82,24 @@ def main():
         except TypeError:
             return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
 
+    already = done_ids(a.out)
+    rows = [r for r in rows if r["id"] not in already]
+    print(f"{len(already)} already done, {len(rows)} to generate", flush=True)
     texts = [render(r["prompt"]) for r in rows]
     order = sorted(range(len(rows)), key=lambda i: len(texts[i]))  # similar lengths per batch
-    results = {}
-    for s in range(0, len(order), a.batch_size):
-        idx = order[s: s + a.batch_size]
-        enc = tok([texts[i] for i in idx], return_tensors="pt", padding=True).to(model.device)
-        with torch.no_grad():
-            out = model.generate(**enc, max_new_tokens=a.max_new_tokens, do_sample=False,
-                                 pad_token_id=tok.pad_token_id)
-        for j, i in enumerate(idx):
-            gen = out[j][enc["input_ids"].shape[1]:]
-            results[i] = strip_thinking(tok.decode(gen, skip_special_tokens=True))
-        print(f"{min(s + a.batch_size, len(order))}/{len(order)} done", flush=True)
-
-    with open(a.out, "w", encoding="utf-8") as f:
-        for i, r in enumerate(rows):
-            f.write(json.dumps({"id": r["id"], "response": results[i]}, ensure_ascii=False) + "\n")
+    with open(a.out, "a", encoding="utf-8") as f:
+        for s0 in range(0, len(order), a.batch_size):
+            idx = order[s0: s0 + a.batch_size]
+            enc = tok([texts[i] for i in idx], return_tensors="pt", padding=True).to(model.device)
+            with torch.no_grad():
+                out = model.generate(**enc, max_new_tokens=a.max_new_tokens, do_sample=False,
+                                     pad_token_id=tok.pad_token_id)
+            for j, i in enumerate(idx):
+                gen = out[j][enc["input_ids"].shape[1]:]
+                resp = strip_thinking(tok.decode(gen, skip_special_tokens=True))
+                f.write(json.dumps({"id": rows[i]["id"], "response": resp}, ensure_ascii=False) + "\n")
+            f.flush()  # every finished batch is saved immediately
+            print(f"{min(s0 + a.batch_size, len(order))}/{len(order)} done", flush=True)
     print("wrote", a.out)
 
 
