@@ -58,6 +58,8 @@ def build_variants(a):
     if os.path.exists(man_path):
         with open(man_path) as f:
             manifest = sorted(json.load(f), key=lambda m: m["name"])
+        # exclude duplicates of the same underlying dataset (would leak train -> test)
+        manifest = [m for m in manifest if m["name"] not in a.skip]
         for i, m in enumerate(manifest):
             split = "test" if i % 3 == 2 else "train"  # ~1/3 of real datasets held out
             base = pd.read_csv(m["csv"])
@@ -99,7 +101,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="build")
     ap.add_argument("--real-dir", default="bank_real")
-    ap.add_argument("--synth-per-domain", type=int, default=30)
+    ap.add_argument("--synth-per-domain", type=int, default=40)
+    ap.add_argument("--skip", nargs="*", default=["sk_breast_cancer"],
+                    help="bank datasets to exclude (sk_breast_cancer duplicates oml_wdbc)")
     ap.add_argument("--synth-test-per-domain", type=int, default=10)
     ap.add_argument("--real-variants", type=int, default=4)
     ap.add_argument("--requests-train", type=int, default=3)
