@@ -1,0 +1,290 @@
+[
+  {
+    "name": "sk_iris",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\sk_iris.csv",
+    "target": "species",
+    "task": "classification",
+    "rows": 150,
+    "cols": 5
+  },
+  {
+    "name": "sk_wine",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\sk_wine.csv",
+    "target": "cultivar",
+    "task": "classification",
+    "rows": 178,
+    "cols": 14
+  },
+  {
+    "name": "sk_breast_cancer",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\sk_breast_cancer.csv",
+    "target": "diagnosis",
+    "task": "classification",
+    "rows": 569,
+    "cols": 31
+  },
+  {
+    "name": "sk_diabetes",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\sk_diabetes.csv",
+    "target": "progression",
+    "task": "regression",
+    "rows": 442,
+    "cols": 11
+  },
+  {
+    "name": "oml_credit-g",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_credit-g.csv",
+    "target": "class",
+    "task": "classification",
+    "rows": 1000,
+    "cols": 21
+  },
+  {
+    "name": "oml_diabetes",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_diabetes.csv",
+    "target": "class",
+    "task": "classification",
+    "rows": 768,
+    "cols": 9
+  },
+  {
+    "name": "oml_blood-transfusion-service-center",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_blood-transfusion-service-center.csv",
+    "target": "Class",
+    "task": "classification",
+    "rows": 748,
+    "cols": 5
+  },
+  {
+    "name": "oml_banknote-authentication",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_banknote-authentication.csv",
+    "target": "Class",
+    "task": "classification",
+    "rows": 1372,
+    "cols": 5
+  },
+  {
+    "name": "oml_phoneme",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_phoneme.csv",
+    "target": "Class",
+    "task": "classification",
+    "rows": 4000,
+    "cols": 6
+  },
+  {
+    "name": "oml_kc1",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_kc1.csv",
+    "target": "defects",
+    "task": "classification",
+    "rows": 2109,
+    "cols": 22
+  },
+  {
+    "name": "oml_ilpd",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_ilpd.csv",
+    "target": "Class",
+    "task": "classification",
+    "rows": 583,
+    "cols": 11
+  },
+  {
+    "name": "oml_vehicle",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_vehicle.csv",
+    "target": "Class",
+    "task": "classification",
+    "rows": 846,
+    "cols": 19
+  },
+  {
+    "name": "oml_segment",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_segment.csv",
+    "target": "class",
+    "task": "classification",
+    "rows": 2310,
+    "cols": 20
+  },
+  {
+    "name": "oml_wdbc",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_wdbc.csv",
+    "target": "Class",
+    "task": "classification",
+    "rows": 569,
+    "cols": 31
+  },
+  {
+    "name": "oml_tic-tac-toe",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_tic-tac-toe.csv",
+    "target": "Class",
+    "task": "classification",
+    "rows": 958,
+    "cols": 10
+  },
+  {
+    "name": "oml_car",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_car.csv",
+    "target": "class",
+    "task": "classification",
+    "rows": 1728,
+    "cols": 7
+  },
+  {
+    "name": "oml_balance-scale",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_balance-scale.csv",
+    "target": "class",
+    "task": "classification",
+    "rows": 625,
+    "cols": 5
+  },
+  {
+    "name": "oml_ecoli",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_ecoli.csv",
+    "target": "class",
+    "task": "classification",
+    "rows": 327,
+    "cols": 8
+  },
+  {
+    "name": "oml_glass",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_glass.csv",
+    "target": "Type",
+    "task": "classification",
+    "rows": 214,
+    "cols": 10
+  },
+  {
+    "name": "oml_cmc",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_cmc.csv",
+    "target": "Contraceptive_method_used",
+    "task": "classification",
+    "rows": 1473,
+    "cols": 10
+  },
+  {
+    "name": "oml_steel-plates-fault",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_steel-plates-fault.csv",
+    "target": "Class",
+    "task": "classification",
+    "rows": 1941,
+    "cols": 34
+  },
+  {
+    "name": "oml_spambase",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_spambase.csv",
+    "target": "class",
+    "task": "classification",
+    "rows": 4000,
+    "cols": 58
+  },
+  {
+    "name": "oml_page-blocks",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_page-blocks.csv",
+    "target": "class",
+    "task": "classification",
+    "rows": 4000,
+    "cols": 11
+  },
+  {
+    "name": "oml_pc1",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_pc1.csv",
+    "target": "defects",
+    "task": "classification",
+    "rows": 1109,
+    "cols": 22
+  },
+  {
+    "name": "oml_qsar-biodeg",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_qsar-biodeg.csv",
+    "target": "Class",
+    "task": "classification",
+    "rows": 1055,
+    "cols": 42
+  },
+  {
+    "name": "oml_vote",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_vote.csv",
+    "target": "Class",
+    "task": "classification",
+    "rows": 435,
+    "cols": 17
+  },
+  {
+    "name": "oml_bank-marketing",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_bank-marketing.csv",
+    "target": "Class",
+    "task": "classification",
+    "rows": 4000,
+    "cols": 17
+  },
+  {
+    "name": "oml_Australian",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_Australian.csv",
+    "target": "A15",
+    "task": "classification",
+    "rows": 690,
+    "cols": 15
+  },
+  {
+    "name": "oml_climate-model-simulation-crashes",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_climate-model-simulation-crashes.csv",
+    "target": "outcome",
+    "task": "classification",
+    "rows": 540,
+    "cols": 19
+  },
+  {
+    "name": "oml_autoMpg",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_autoMpg.csv",
+    "target": "class",
+    "task": "regression",
+    "rows": 398,
+    "cols": 8
+  },
+  {
+    "name": "oml_liver-disorders",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_liver-disorders.csv",
+    "target": "drinks",
+    "task": "regression",
+    "rows": 345,
+    "cols": 6
+  },
+  {
+    "name": "oml_Moneyball",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_Moneyball.csv",
+    "target": "RS",
+    "task": "regression",
+    "rows": 1232,
+    "cols": 15
+  },
+  {
+    "name": "oml_kin8nm",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_kin8nm.csv",
+    "target": "y",
+    "task": "regression",
+    "rows": 4000,
+    "cols": 9
+  },
+  {
+    "name": "oml_diamonds",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_diamonds.csv",
+    "target": "price",
+    "task": "regression",
+    "rows": 4000,
+    "cols": 10
+  },
+  {
+    "name": "oml_cpu_act",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_cpu_act.csv",
+    "target": "usr",
+    "task": "regression",
+    "rows": 4000,
+    "cols": 22
+  },
+  {
+    "name": "oml_boston",
+    "csv": "C:\\Users\\user\\OneDrive\\Desktop\\Adaption_Hackathon\\bank_real\\oml_boston.csv",
+    "target": "MEDV",
+    "task": "regression",
+    "rows": 506,
+    "cols": 14
+  }
+]

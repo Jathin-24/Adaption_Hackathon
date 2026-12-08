@@ -151,17 +151,32 @@ def score(metric: str, y_true, y_pred) -> float:
     raise ValueError(f"unknown metric {metric}")
 
 
+_REF_CACHE = {}
+
+
 def reference_score(case, train, holdout_clean) -> float:
-    """Strong generic baseline that ignores target/ID/leak columns."""
+    """Strong generic baseline that ignores target/ID/leak columns (cached)."""
+    traps = case.get("traps", {})
+    key = (case["csv"], case["target"], case["metric"],
+           tuple(traps.get("leak_columns", [])), tuple(traps.get("id_columns", [])))
+    if key not in _REF_CACHE:
+        _REF_CACHE[key] = _reference_score(case, train, holdout_clean)
+    return _REF_CACHE[key]
+
+
+def _reference_score(case, train, holdout_clean) -> float:
     target = case["target"]
     traps = case.get("traps", {})
     drop = [target] + traps.get("leak_columns", []) + traps.get("id_columns", [])
     Xtr = train.drop(columns=[c for c in drop if c in train.columns])
     Xte = holdout_clean.drop(columns=[c for c in drop if c in holdout_clean.columns])
     cat = [c for c in Xtr.columns if not pd.api.types.is_numeric_dtype(Xtr[c])]
-    for c in cat:
+    wide = [c for c in cat if Xtr[c].nunique() > 50]  # IDs/free text: ignore in the reference
+    Xtr, Xte = Xtr.drop(columns=wide), Xte.drop(columns=wide)
+    for c in [c for c in cat if c not in wide]:
         Xtr[c] = Xtr[c].astype("category")
-        Xte[c] = pd.Categorical(Xte[c], categories=Xtr[c].cat.categories)
+        cats = Xtr[c].cat.categories
+        Xte[c] = pd.Categorical(Xte[c].where(Xte[c].isin(cats)), categories=cats)
     est = (HistGradientBoostingClassifier(random_state=SEED, categorical_features="from_dtype")
            if case["task"] == "classification"
            else HistGradientBoostingRegressor(random_state=SEED, categorical_features="from_dtype"))
@@ -171,7 +186,10 @@ def reference_score(case, train, holdout_clean) -> float:
 
 def make_split(case):
     df = pd.read_csv(case["csv"])
-    strat = df[case["target"]] if case["task"] == "classification" else None
+    strat = None
+    if case["task"] == "classification":
+        vc = df[case["target"]].value_counts()
+        strat = df[case["target"]] if vc.min() >= 2 else None
     train, hold = train_test_split(df, test_size=0.25, random_state=SEED, stratify=strat)
     return train.reset_index(drop=True), hold.reset_index(drop=True)
 

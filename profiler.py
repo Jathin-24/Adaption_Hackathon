@@ -1,19 +1,21 @@
-"""Deterministic CSV profiler.
+"""Deterministic CSV profiler (v2).
 
-Turns a CSV into a compact text profile. This text is the *input format* the
-model is trained on, so keep it stable: changing it means regenerating data.
+The text produced by profile_df() is the *input format* the model is trained
+on. analyze() is shared with the teacher so that the teacher's decisions are
+always derivable from what the model can see in the profile.
 
 Usage:  python profiler.py data.csv
 """
 import sys
-import numpy as np
+
 import pandas as pd
 
-MAX_COLS_LISTED = 60      # cap so the prompt stays short on wide tables
+MAX_COLS_LISTED = 60
 N_SAMPLE_VALUES = 3
 HIGH_MISSING = 0.40
 ID_UNIQUE_RATIO = 0.95
 HIGH_CARD = 50
+CLASS_MAX_UNIQUE = 15  # numeric target with <= this many unique values is treated as classification
 
 
 def _dtype_label(s: pd.Series) -> str:
@@ -24,6 +26,14 @@ def _dtype_label(s: pd.Series) -> str:
     if pd.api.types.is_datetime64_any_dtype(s):
         return "datetime"
     return "text"
+
+
+def infer_task(s: pd.Series) -> str:
+    """Rule the model learns: numeric with many unique values -> regression."""
+    if pd.api.types.is_numeric_dtype(s) and not pd.api.types.is_bool_dtype(s) \
+            and s.nunique(dropna=True) > CLASS_MAX_UNIQUE:
+        return "regression"
+    return "classification"
 
 
 def _looks_datetime(s: pd.Series) -> bool:
@@ -39,50 +49,41 @@ def _looks_datetime(s: pd.Series) -> bool:
     return parsed.notna().mean() > 0.9 and sample.str.contains(r"[-/:]").mean() > 0.9
 
 
-def _redundant_pairs(df: pd.DataFrame, max_pairs: int = 8):
-    """Pairs of columns where one fully determines the other (1-to-1 or n-to-1
-    with identical value structure). Strong hint of a leaky/duplicate column."""
-    pairs = []
-    cols = [c for c in df.columns if df[c].nunique(dropna=True) > 1]
-    if len(df) > 20000:
-        df = df.sample(20000, random_state=0)
-    for i, a in enumerate(cols):
-        for b in cols[i + 1:]:
-            sub = df[[a, b]].dropna()
-            if sub.empty:
-                continue
-            na, nb = sub[a].nunique(), sub[b].nunique()
-            # b is a function of a AND a is a function of b -> one-to-one
-            if sub.groupby(a)[b].nunique().max() == 1 and sub.groupby(b)[a].nunique().max() == 1:
-                if na == nb and na < len(sub) * ID_UNIQUE_RATIO:
-                    pairs.append((a, b))
-            if len(pairs) >= max_pairs:
-                return pairs
-    return pairs
-
-
 def _fmt_val(v) -> str:
     s = str(v)
     return s if len(s) <= 24 else s[:21] + "..."
 
 
-def profile_df(df: pd.DataFrame, name: str = "data.csv") -> str:
-    n, m = df.shape
-    lines = [
-        "### DATASET PROFILE",
-        f"file: {name}",
-        f"rows: {n}",
-        f"columns: {m}",
-        f"duplicate_rows: {int(df.duplicated().sum())}",
-        "",
-        "### COLUMNS (name | type | missing% | unique | examples | flags)",
-    ]
+def _redundant_pairs(df: pd.DataFrame, nuniq: dict, max_pairs: int = 8):
+    """Column pairs where each fully determines the other (one-to-one)."""
+    pairs = []
+    cols = [c for c in df.columns if nuniq[c] > 1]
+    if len(df) > 20000:
+        df = df.sample(20000, random_state=0)
+    for i, a in enumerate(cols):
+        for b in cols[i + 1:]:
+            if nuniq[a] != nuniq[b] or nuniq[a] >= len(df) * ID_UNIQUE_RATIO:
+                continue  # cheap prefilter: one-to-one needs equal cardinality
+            sub = df[[a, b]].dropna()
+            if sub.empty:
+                continue
+            if sub.groupby(a)[b].nunique().max() == 1 and sub.groupby(b)[a].nunique().max() == 1:
+                pairs.append((a, b))
+                if len(pairs) >= max_pairs:
+                    return pairs
+    return pairs
+
+
+def analyze(df: pd.DataFrame):
+    """Returns (info, pairs). info: {col: dict(dtype, miss, nuniq, flags, examples, dist)}."""
+    n = len(df)
+    info = {}
     for col in list(df.columns)[:MAX_COLS_LISTED]:
         s = df[col]
         dt = _dtype_label(s)
-        miss = s.isna().mean()
         nuniq = int(s.nunique(dropna=True))
         flags = []
+        miss = float(s.isna().mean())
         if nuniq <= 1:
             flags.append("constant")
         if miss >= HIGH_MISSING:
@@ -93,23 +94,40 @@ def profile_df(df: pd.DataFrame, name: str = "data.csv") -> str:
             flags.append("high-cardinality")
         if _looks_datetime(s):
             flags.append("datetime-like")
+        dist = ""
         if dt in ("int", "text", "bool") and 2 <= nuniq <= 20:
             flags.append("low-cardinality")
+            vc = s.value_counts(normalize=True, dropna=True).head(4)
+            dist = ", ".join(f"{_fmt_val(k)} {v * 100:.0f}%" for k, v in vc.items())
         ex = [_fmt_val(v) for v in s.dropna().unique()[:N_SAMPLE_VALUES]]
+        info[col] = dict(dtype=dt, miss=miss, nuniq=nuniq, flags=flags, examples=ex, dist=dist)
+    nuniq = {c: v["nuniq"] for c, v in info.items()}
+    pairs = _redundant_pairs(df[list(info)], nuniq)
+    return info, pairs
+
+
+def profile_df(df: pd.DataFrame, name: str = "data.csv") -> str:
+    n, m = df.shape
+    info, pairs = analyze(df)
+    lines = [
+        "### DATASET PROFILE",
+        f"file: {name}",
+        f"rows: {n}",
+        f"columns: {m}",
+        f"duplicate_rows: {int(df.duplicated().sum())}",
+        "",
+        "### COLUMNS (name | type | missing% | unique | examples | flags | distribution)",
+    ]
+    for col, v in info.items():
         lines.append(
-            f"- {col} | {dt} | {miss*100:.1f} | {nuniq} | {', '.join(ex)} | {', '.join(flags) or '-'}"
+            f"- {col} | {v['dtype']} | {v['miss'] * 100:.1f} | {v['nuniq']} | "
+            f"{', '.join(v['examples'])} | {', '.join(v['flags']) or '-'} | {v['dist'] or '-'}"
         )
     if m > MAX_COLS_LISTED:
         lines.append(f"... {m - MAX_COLS_LISTED} more columns not shown")
-
-    pairs = _redundant_pairs(df[list(df.columns)[:MAX_COLS_LISTED]])
-    lines.append("")
-    lines.append("### REDUNDANT COLUMN PAIRS (one-to-one, possible leak or duplicate)")
+    lines += ["", "### REDUNDANT COLUMN PAIRS (one-to-one, possible leak or duplicate)"]
     lines.extend([f"- {a} <-> {b}" for a, b in pairs] or ["- none"])
-
-    lines.append("")
-    lines.append("### SAMPLE ROWS (first 3)")
-    lines.append(df.head(3).to_csv(index=False).strip())
+    lines += ["", "### SAMPLE ROWS (first 3)", df.head(3).to_csv(index=False).strip()]
     return "\n".join(lines)
 
 
