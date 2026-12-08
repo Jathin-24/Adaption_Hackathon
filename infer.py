@@ -17,6 +17,7 @@ Then score:  python evalharness.py --cases build/test_cases.json --responses res
 import argparse
 import json
 import re
+import time
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -87,6 +88,7 @@ def main():
     print(f"{len(already)} already done, {len(rows)} to generate", flush=True)
     texts = [render(r["prompt"]) for r in rows]
     order = sorted(range(len(rows)), key=lambda i: len(texts[i]))  # similar lengths per batch
+    t0 = time.time()
     with open(a.out, "a", encoding="utf-8") as f:
         for s0 in range(0, len(order), a.batch_size):
             idx = order[s0: s0 + a.batch_size]
@@ -99,7 +101,10 @@ def main():
                 resp = strip_thinking(tok.decode(gen, skip_special_tokens=True))
                 f.write(json.dumps({"id": rows[i]["id"], "response": resp}, ensure_ascii=False) + "\n")
             f.flush()  # every finished batch is saved immediately
-            print(f"{min(s0 + a.batch_size, len(order))}/{len(order)} done", flush=True)
+            n_done = min(s0 + a.batch_size, len(order))
+            el = time.time() - t0
+            eta = el / n_done * (len(order) - n_done)
+            print(f"{n_done}/{len(order)} done | {el / 60:.1f} min elapsed | ~{eta / 60:.0f} min left", flush=True)
     print("wrote", a.out)
 
 
