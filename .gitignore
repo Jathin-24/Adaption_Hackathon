@@ -7,6 +7,6 @@ bank_real/
 build/data/
 selftest_data/
 *.tgz
-best-checkpoint/
+# best-checkpoint/
 resp_*.jsonl
 *.bak
