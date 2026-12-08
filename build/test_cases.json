@@ -1,0 +1,2630 @@
+[
+ {
+  "id": "syn_fraud_000__r0",
+  "csv": "test_data/syn_fraud_000.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "I want to predict is_fraud. Write the full pipeline. Handle missing values and anything suspicious in the columns.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "syn_fraud_000__r1",
+  "csv": "test_data/syn_fraud_000.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "ఈ డేటా నుండి is_fraud ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. తక్కువ ఉన్న క్లాసులపై కూడా బాగా పనిచేయాలి (macro F1).",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "syn_fraud_001__r0",
+  "csv": "test_data/syn_fraud_001.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Train a model to predict is_fraud from the other columns. Be careful about leakage.",
+  "traps": {
+   "leak_columns": [
+    "is_fraud_status"
+   ],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_fraud_001__r1",
+  "csv": "test_data/syn_fraud_001.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "ఈ డేటా నుండి is_fraud ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి.",
+  "traps": {
+   "leak_columns": [
+    "is_fraud_status"
+   ],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_fraud_002__r0",
+  "csv": "test_data/syn_fraud_002.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Create a classification model for is_fraud.",
+  "traps": {
+   "leak_columns": [
+    "is_fraud_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_fraud_002__r1",
+  "csv": "test_data/syn_fraud_002.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "ఈ డేటా నుండి is_fraud ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. డేటాను ముందుగా శుభ్రం చేయండి.",
+  "traps": {
+   "leak_columns": [
+    "is_fraud_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_fraud_003__r0",
+  "csv": "test_data/syn_fraud_003.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Build a model that predicts `is_fraud`.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "syn_fraud_003__r1",
+  "csv": "test_data/syn_fraud_003.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా is_fraud ను అంచనా వేయండి. లీకేజ్ విషయంలో జాగ్రత్త వహించండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "syn_fraud_004__r0",
+  "csv": "test_data/syn_fraud_004.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Train a model to predict is_fraud from the other columns. Maximise accuracy.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "sample_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "syn_fraud_004__r1",
+  "csv": "test_data/syn_fraud_004.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా is_fraud ను అంచనా వేయండి. అన్ని క్లాసులు సమానంగా ముఖ్యం, కాబట్టి macro F1 ఉపయోగించండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "sample_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "syn_fraud_005__r0",
+  "csv": "test_data/syn_fraud_005.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Build a model to figure out is fraud.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "syn_fraud_005__r1",
+  "csv": "test_data/syn_fraud_005.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా is_fraud ను అంచనా వేయండి. లీకేజ్ విషయంలో జాగ్రత్త వహించండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "syn_fraud_006__r0",
+  "csv": "test_data/syn_fraud_006.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Build a model that predicts `is_fraud`. Rare classes matter as much as common ones.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "customer_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "syn_fraud_006__r1",
+  "csv": "test_data/syn_fraud_006.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా is_fraud ను అంచనా వేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "customer_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "syn_fraud_007__r0",
+  "csv": "test_data/syn_fraud_007.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Create a classification model for is_fraud. Rare classes matter as much as common ones.",
+  "traps": {
+   "leak_columns": [
+    "is_fraud_label"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_fraud_007__r1",
+  "csv": "test_data/syn_fraud_007.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "is_fraud ను అంచనా వేసే మోడల్‌ను నిర్మించండి. మొత్తం ఖచ్చితత్వం (accuracy) ఎక్కువగా ఉండాలి.",
+  "traps": {
+   "leak_columns": [
+    "is_fraud_label"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_fraud_008__r0",
+  "csv": "test_data/syn_fraud_008.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Create a classification model for is_fraud. Clean the data first.",
+  "traps": {
+   "leak_columns": [
+    "is_fraud_code"
+   ],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_fraud_008__r1",
+  "csv": "test_data/syn_fraud_008.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "is_fraud ను అంచనా వేసే మోడల్‌ను నిర్మించండి. మొత్తం ఖచ్చితత్వం (accuracy) ఎక్కువగా ఉండాలి. డేటాను ముందుగా శుభ్రం చేయండి.",
+  "traps": {
+   "leak_columns": [
+    "is_fraud_code"
+   ],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_fraud_009__r0",
+  "csv": "test_data/syn_fraud_009.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "I want to predict is_fraud. Write the full pipeline. Rare classes matter as much as common ones.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "sample_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_fraud_009__r1",
+  "csv": "test_data/syn_fraud_009.csv",
+  "target": "is_fraud",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "is_fraud ను అంచనా వేసే మోడల్‌ను నిర్మించండి. మొత్తం ఖచ్చితత్వం (accuracy) ఎక్కువగా ఉండాలి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "sample_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:fraud",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_crop_yield_000__r0",
+  "csv": "test_data/syn_crop_yield_000.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "I want to predict yield_tons_per_ha. Write the full pipeline.",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_usd"
+   ],
+   "id_columns": [
+    "sample_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_crop_yield_000__r1",
+  "csv": "test_data/syn_crop_yield_000.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "yield_tons_per_ha ను అంచనా వేసే మోడల్‌ను నిర్మించండి. RMSE తగ్గించండి. లీకేజ్ విషయంలో జాగ్రత్త వహించండి.",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_usd"
+   ],
+   "id_columns": [
+    "sample_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_crop_yield_001__r0",
+  "csv": "test_data/syn_crop_yield_001.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "Build a model to figure out yield tons per ha. Minimise RMSE. Handle missing values and anything suspicious in the columns.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "syn_crop_yield_001__r1",
+  "csv": "test_data/syn_crop_yield_001.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా yield_tons_per_ha ను అంచనా వేయండి. RMSE తగ్గించండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "syn_crop_yield_002__r0",
+  "csv": "test_data/syn_crop_yield_002.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Create a regression model for yield_tons_per_ha. I want it to explain as much variance as possible.",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_scaled"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_crop_yield_002__r1",
+  "csv": "test_data/syn_crop_yield_002.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "ఈ డేటా నుండి yield_tons_per_ha ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి.",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_scaled"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_crop_yield_003__r0",
+  "csv": "test_data/syn_crop_yield_003.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Help me predict yield tons per ha. Clean the data first.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "syn_crop_yield_003__r1",
+  "csv": "test_data/syn_crop_yield_003.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "ఈ డేటా నుండి yield_tons_per_ha ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "syn_crop_yield_004__r0",
+  "csv": "test_data/syn_crop_yield_004.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "I want to predict yield_tons_per_ha. Write the full pipeline. Keep the typical error as small as possible, in the original units.",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_usd"
+   ],
+   "id_columns": [
+    "sample_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_crop_yield_004__r1",
+  "csv": "test_data/syn_crop_yield_004.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా yield_tons_per_ha ను అంచనా వేయండి. సగటు తప్పు (RMSE) వీలైనంత తక్కువగా ఉండాలి. డేటాను ముందుగా శుభ్రం చేయండి.",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_usd"
+   ],
+   "id_columns": [
+    "sample_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_crop_yield_005__r0",
+  "csv": "test_data/syn_crop_yield_005.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Build a model to figure out yield tons per ha. Handle missing values and anything suspicious in the columns.",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_converted"
+   ],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_crop_yield_005__r1",
+  "csv": "test_data/syn_crop_yield_005.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా yield_tons_per_ha ను అంచనా వేయండి. మోడల్ వేరియన్స్‌ను ఎక్కువగా వివరించాలి (R²).",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_converted"
+   ],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_crop_yield_006__r0",
+  "csv": "test_data/syn_crop_yield_006.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "I need a model for yield tons per ha.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "syn_crop_yield_006__r1",
+  "csv": "test_data/syn_crop_yield_006.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "ఈ డేటా నుండి yield_tons_per_ha ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. మోడల్ వేరియన్స్‌ను ఎక్కువగా వివరించాలి (R²).",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "syn_crop_yield_007__r0",
+  "csv": "test_data/syn_crop_yield_007.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Help me predict yield tons per ha.",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_usd"
+   ],
+   "id_columns": [
+    "sample_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_crop_yield_007__r1",
+  "csv": "test_data/syn_crop_yield_007.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా yield_tons_per_ha ను అంచనా వేయండి. మోడల్ వేరియన్స్‌ను ఎక్కువగా వివరించాలి (R²).",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_usd"
+   ],
+   "id_columns": [
+    "sample_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_crop_yield_008__r0",
+  "csv": "test_data/syn_crop_yield_008.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "I need a model for yield tons per ha. Be careful about leakage.",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_usd"
+   ],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_crop_yield_008__r1",
+  "csv": "test_data/syn_crop_yield_008.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "ఈ డేటా నుండి yield_tons_per_ha ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. RMSE తగ్గించండి.",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_usd"
+   ],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_crop_yield_009__r0",
+  "csv": "test_data/syn_crop_yield_009.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Predict the 'yield_tons_per_ha' column using everything useful in this data.",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_converted"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_crop_yield_009__r1",
+  "csv": "test_data/syn_crop_yield_009.csv",
+  "target": "yield_tons_per_ha",
+  "task": "regression",
+  "metric": "r2",
+  "request": "ఈ డేటా నుండి yield_tons_per_ha ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. R² విలువ ఎక్కువగా ఉండేలా చూడండి.",
+  "traps": {
+   "leak_columns": [
+    "yield_tons_per_ha_converted"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:crop_yield",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_patient_risk_000__r0",
+  "csv": "test_data/syn_patient_risk_000.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Create a classification model for risk_level. Handle missing values and anything suspicious in the columns.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "syn_patient_risk_000__r1",
+  "csv": "test_data/syn_patient_risk_000.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా risk_level ను అంచనా వేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "syn_patient_risk_001__r0",
+  "csv": "test_data/syn_patient_risk_001.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Build a model to figure out risk level. Rare classes matter as much as common ones.",
+  "traps": {
+   "leak_columns": [
+    "risk_level_code"
+   ],
+   "id_columns": [
+    "customer_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_patient_risk_001__r1",
+  "csv": "test_data/syn_patient_risk_001.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా risk_level ను అంచనా వేయండి. తక్కువ ఉన్న క్లాసులపై కూడా బాగా పనిచేయాలి (macro F1). లీకేజ్ విషయంలో జాగ్రత్త వహించండి.",
+  "traps": {
+   "leak_columns": [
+    "risk_level_code"
+   ],
+   "id_columns": [
+    "customer_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_patient_risk_002__r0",
+  "csv": "test_data/syn_patient_risk_002.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Help me predict risk level. Maximise accuracy. Handle missing values and anything suspicious in the columns.",
+  "traps": {
+   "leak_columns": [
+    "risk_level_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_patient_risk_002__r1",
+  "csv": "test_data/syn_patient_risk_002.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "risk_level ను అంచనా వేసే మోడల్‌ను నిర్మించండి. తక్కువ ఉన్న క్లాసులపై కూడా బాగా పనిచేయాలి (macro F1). లీకేజ్ విషయంలో జాగ్రత్త వహించండి.",
+  "traps": {
+   "leak_columns": [
+    "risk_level_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_patient_risk_003__r0",
+  "csv": "test_data/syn_patient_risk_003.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "I want to predict risk_level. Write the full pipeline. All classes matter equally, so optimise macro F1. Clean the data first.",
+  "traps": {
+   "leak_columns": [
+    "risk_level_code"
+   ],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_patient_risk_003__r1",
+  "csv": "test_data/syn_patient_risk_003.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "ఈ డేటా నుండి risk_level ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. అన్ని క్లాసులు సమానంగా ముఖ్యం, కాబట్టి macro F1 ఉపయోగించండి.",
+  "traps": {
+   "leak_columns": [
+    "risk_level_code"
+   ],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_patient_risk_004__r0",
+  "csv": "test_data/syn_patient_risk_004.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Build a model to figure out risk level.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "customer_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "syn_patient_risk_004__r1",
+  "csv": "test_data/syn_patient_risk_004.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "ఈ డేటా నుండి risk_level ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. అన్ని క్లాసులు సమానంగా ముఖ్యం, కాబట్టి macro F1 ఉపయోగించండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "customer_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "syn_patient_risk_005__r0",
+  "csv": "test_data/syn_patient_risk_005.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Can you build something that works out risk level?",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "syn_patient_risk_005__r1",
+  "csv": "test_data/syn_patient_risk_005.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "risk_level ను అంచనా వేసే మోడల్‌ను నిర్మించండి. మొత్తం ఖచ్చితత్వం (accuracy) ఎక్కువగా ఉండాలి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "syn_patient_risk_006__r0",
+  "csv": "test_data/syn_patient_risk_006.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Build a model that predicts `risk_level`.",
+  "traps": {
+   "leak_columns": [
+    "risk_level_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_patient_risk_006__r1",
+  "csv": "test_data/syn_patient_risk_006.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "risk_level ను అంచనా వేసే మోడల్‌ను నిర్మించండి.",
+  "traps": {
+   "leak_columns": [
+    "risk_level_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_patient_risk_007__r0",
+  "csv": "test_data/syn_patient_risk_007.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Create a classification model for risk_level. Overall accuracy is what I care about. Clean the data first.",
+  "traps": {
+   "leak_columns": [
+    "risk_level_label"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_patient_risk_007__r1",
+  "csv": "test_data/syn_patient_risk_007.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "risk_level ను అంచనా వేసే మోడల్‌ను నిర్మించండి. తక్కువ ఉన్న క్లాసులపై కూడా బాగా పనిచేయాలి (macro F1).",
+  "traps": {
+   "leak_columns": [
+    "risk_level_label"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "syn_patient_risk_008__r0",
+  "csv": "test_data/syn_patient_risk_008.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Train a model to predict risk_level from the other columns. Maximise accuracy.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_patient_risk_008__r1",
+  "csv": "test_data/syn_patient_risk_008.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా risk_level ను అంచనా వేయండి. accuracy ను గరిష్ఠం చేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_patient_risk_009__r0",
+  "csv": "test_data/syn_patient_risk_009.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "I want to predict risk_level. Write the full pipeline. Overall accuracy is what I care about.",
+  "traps": {
+   "leak_columns": [
+    "risk_level_label"
+   ],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "en",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "syn_patient_risk_009__r1",
+  "csv": "test_data/syn_patient_risk_009.csv",
+  "target": "risk_level",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "ఈ డేటా నుండి risk_level ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి.",
+  "traps": {
+   "leak_columns": [
+    "risk_level_label"
+   ],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "te",
+  "source": "synthetic:patient_risk",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_autoMpg_clean__r0",
+  "csv": "test_data/oml_autoMpg_clean.csv",
+  "target": "class",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Train a model to predict class from the other columns. Be careful about leakage.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_autoMpg",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_autoMpg_clean__r1",
+  "csv": "test_data/oml_autoMpg_clean.csv",
+  "target": "class",
+  "task": "regression",
+  "metric": "r2",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా class ను అంచనా వేయండి. R² విలువ ఎక్కువగా ఉండేలా చూడండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_autoMpg",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_autoMpg_id__r0",
+  "csv": "test_data/oml_autoMpg_id.csv",
+  "target": "class",
+  "task": "regression",
+  "metric": "r2",
+  "request": "I want to predict class. Write the full pipeline. Optimise R².",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_autoMpg",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_autoMpg_id__r1",
+  "csv": "test_data/oml_autoMpg_id.csv",
+  "target": "class",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "ఈ డేటా నుండి class ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. RMSE తగ్గించండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_autoMpg",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_autoMpg_leak__r0",
+  "csv": "test_data/oml_autoMpg_leak.csv",
+  "target": "class",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Build a model that predicts `class`.",
+  "traps": {
+   "leak_columns": [
+    "class_converted"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_autoMpg",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_autoMpg_leak__r1",
+  "csv": "test_data/oml_autoMpg_leak.csv",
+  "target": "class",
+  "task": "regression",
+  "metric": "r2",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా class ను అంచనా వేయండి. లీకేజ్ విషయంలో జాగ్రత్త వహించండి.",
+  "traps": {
+   "leak_columns": [
+    "class_converted"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_autoMpg",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_autoMpg_messy__r0",
+  "csv": "test_data/oml_autoMpg_messy.csv",
+  "target": "class",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Create a regression model for class. Be careful about leakage.",
+  "traps": {
+   "leak_columns": [
+    "class_converted"
+   ],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_autoMpg",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_autoMpg_messy__r1",
+  "csv": "test_data/oml_autoMpg_messy.csv",
+  "target": "class",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా class ను అంచనా వేయండి. RMSE తగ్గించండి. లీకేజ్ విషయంలో జాగ్రత్త వహించండి.",
+  "traps": {
+   "leak_columns": [
+    "class_converted"
+   ],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_autoMpg",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_banknote-authentication_clean__r0",
+  "csv": "test_data/oml_banknote-authentication_clean.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Build a model to figure out class. Clean the data first.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_banknote-authentication",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_banknote-authentication_clean__r1",
+  "csv": "test_data/oml_banknote-authentication_clean.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా Class ను అంచనా వేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_banknote-authentication",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_banknote-authentication_id__r0",
+  "csv": "test_data/oml_banknote-authentication_id.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Help me predict class. All classes matter equally, so optimise macro F1.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_banknote-authentication",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_banknote-authentication_id__r1",
+  "csv": "test_data/oml_banknote-authentication_id.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "ఈ డేటా నుండి Class ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_banknote-authentication",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_banknote-authentication_leak__r0",
+  "csv": "test_data/oml_banknote-authentication_leak.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "I want to predict Class. Write the full pipeline. Overall accuracy is what I care about. Be careful about leakage.",
+  "traps": {
+   "leak_columns": [
+    "Class_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_banknote-authentication",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_banknote-authentication_leak__r1",
+  "csv": "test_data/oml_banknote-authentication_leak.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Class ను అంచనా వేసే మోడల్‌ను నిర్మించండి. మొత్తం ఖచ్చితత్వం (accuracy) ఎక్కువగా ఉండాలి. లీకేజ్ విషయంలో జాగ్రత్త వహించండి.",
+  "traps": {
+   "leak_columns": [
+    "Class_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_banknote-authentication",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_banknote-authentication_messy__r0",
+  "csv": "test_data/oml_banknote-authentication_messy.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Train a model to predict Class from the other columns. Rare classes matter as much as common ones.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_banknote-authentication",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_banknote-authentication_messy__r1",
+  "csv": "test_data/oml_banknote-authentication_messy.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "ఈ డేటా నుండి Class ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. మొత్తం ఖచ్చితత్వం (accuracy) ఎక్కువగా ఉండాలి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_banknote-authentication",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_car_clean__r0",
+  "csv": "test_data/oml_car_clean.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Predict the 'class' column using everything useful in this data. Be careful about leakage.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_car",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_car_clean__r1",
+  "csv": "test_data/oml_car_clean.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "class ను అంచనా వేసే మోడల్‌ను నిర్మించండి. accuracy ను గరిష్ఠం చేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_car",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_car_id__r0",
+  "csv": "test_data/oml_car_id.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Help me predict class. Rare classes matter as much as common ones.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_car",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_car_id__r1",
+  "csv": "test_data/oml_car_id.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "ఈ డేటా నుండి class ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_car",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_car_leak__r0",
+  "csv": "test_data/oml_car_leak.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Create a classification model for class. Overall accuracy is what I care about. Clean the data first.",
+  "traps": {
+   "leak_columns": [
+    "class_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_car",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_car_leak__r1",
+  "csv": "test_data/oml_car_leak.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "ఈ డేటా నుండి class ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. తక్కువ ఉన్న క్లాసులపై కూడా బాగా పనిచేయాలి (macro F1).",
+  "traps": {
+   "leak_columns": [
+    "class_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_car",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_car_messy__r0",
+  "csv": "test_data/oml_car_messy.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Build a model that predicts `class`. Maximise accuracy.",
+  "traps": {
+   "leak_columns": [
+    "class_code"
+   ],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_car",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_car_messy__r1",
+  "csv": "test_data/oml_car_messy.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా class ను అంచనా వేయండి. అన్ని క్లాసులు సమానంగా ముఖ్యం, కాబట్టి macro F1 ఉపయోగించండి. డేటాను ముందుగా శుభ్రం చేయండి.",
+  "traps": {
+   "leak_columns": [
+    "class_code"
+   ],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_car",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_cpu_act_clean__r0",
+  "csv": "test_data/oml_cpu_act_clean.csv",
+  "target": "usr",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Predict the 'usr' column using everything useful in this data. Optimise R². Be careful about leakage.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_cpu_act",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_cpu_act_clean__r1",
+  "csv": "test_data/oml_cpu_act_clean.csv",
+  "target": "usr",
+  "task": "regression",
+  "metric": "r2",
+  "request": "ఈ డేటా నుండి usr ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. మోడల్ వేరియన్స్‌ను ఎక్కువగా వివరించాలి (R²). లీకేజ్ విషయంలో జాగ్రత్త వహించండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_cpu_act",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_cpu_act_id__r0",
+  "csv": "test_data/oml_cpu_act_id.csv",
+  "target": "usr",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Train a model to predict usr from the other columns.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "customer_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_cpu_act",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_cpu_act_id__r1",
+  "csv": "test_data/oml_cpu_act_id.csv",
+  "target": "usr",
+  "task": "regression",
+  "metric": "r2",
+  "request": "usr ను అంచనా వేసే మోడల్‌ను నిర్మించండి. మోడల్ వేరియన్స్‌ను ఎక్కువగా వివరించాలి (R²).",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "customer_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_cpu_act",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_cpu_act_leak__r0",
+  "csv": "test_data/oml_cpu_act_leak.csv",
+  "target": "usr",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Can you build something that works out usr?",
+  "traps": {
+   "leak_columns": [
+    "usr_usd"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_cpu_act",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_cpu_act_leak__r1",
+  "csv": "test_data/oml_cpu_act_leak.csv",
+  "target": "usr",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "ఈ డేటా నుండి usr ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. RMSE తగ్గించండి. డేటాను ముందుగా శుభ్రం చేయండి.",
+  "traps": {
+   "leak_columns": [
+    "usr_usd"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_cpu_act",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_cpu_act_messy__r0",
+  "csv": "test_data/oml_cpu_act_messy.csv",
+  "target": "usr",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Build a model to figure out usr. Handle missing values and anything suspicious in the columns.",
+  "traps": {
+   "leak_columns": [
+    "usr_converted"
+   ],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_cpu_act",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_cpu_act_messy__r1",
+  "csv": "test_data/oml_cpu_act_messy.csv",
+  "target": "usr",
+  "task": "regression",
+  "metric": "r2",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా usr ను అంచనా వేయండి.",
+  "traps": {
+   "leak_columns": [
+    "usr_converted"
+   ],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_cpu_act",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_diamonds_clean__r0",
+  "csv": "test_data/oml_diamonds_clean.csv",
+  "target": "price",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Create a regression model for price.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_diamonds",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_diamonds_clean__r1",
+  "csv": "test_data/oml_diamonds_clean.csv",
+  "target": "price",
+  "task": "regression",
+  "metric": "r2",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా price ను అంచనా వేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_diamonds",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_diamonds_id__r0",
+  "csv": "test_data/oml_diamonds_id.csv",
+  "target": "price",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Build a model that predicts `price`.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_diamonds",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_diamonds_id__r1",
+  "csv": "test_data/oml_diamonds_id.csv",
+  "target": "price",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా price ను అంచనా వేయండి. సగటు తప్పు (RMSE) వీలైనంత తక్కువగా ఉండాలి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_diamonds",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_diamonds_leak__r0",
+  "csv": "test_data/oml_diamonds_leak.csv",
+  "target": "price",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Build a model that predicts `price`. I want it to explain as much variance as possible. Clean the data first.",
+  "traps": {
+   "leak_columns": [
+    "price_converted"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_diamonds",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_diamonds_leak__r1",
+  "csv": "test_data/oml_diamonds_leak.csv",
+  "target": "price",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా price ను అంచనా వేయండి. RMSE తగ్గించండి. డేటాను ముందుగా శుభ్రం చేయండి.",
+  "traps": {
+   "leak_columns": [
+    "price_converted"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_diamonds",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_diamonds_messy__r0",
+  "csv": "test_data/oml_diamonds_messy.csv",
+  "target": "price",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Train a model to predict price from the other columns. Handle missing values and anything suspicious in the columns.",
+  "traps": {
+   "leak_columns": [
+    "price_usd"
+   ],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_diamonds",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_diamonds_messy__r1",
+  "csv": "test_data/oml_diamonds_messy.csv",
+  "target": "price",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "ఈ డేటా నుండి price ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. సగటు తప్పు (RMSE) వీలైనంత తక్కువగా ఉండాలి. లీకేజ్ విషయంలో జాగ్రత్త వహించండి.",
+  "traps": {
+   "leak_columns": [
+    "price_usd"
+   ],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_diamonds",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_ilpd_clean__r0",
+  "csv": "test_data/oml_ilpd_clean.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "I need a model for class.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_ilpd",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_ilpd_clean__r1",
+  "csv": "test_data/oml_ilpd_clean.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా Class ను అంచనా వేయండి. తక్కువ ఉన్న క్లాసులపై కూడా బాగా పనిచేయాలి (macro F1).",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_ilpd",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_ilpd_id__r0",
+  "csv": "test_data/oml_ilpd_id.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Help me predict class.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_ilpd",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_ilpd_id__r1",
+  "csv": "test_data/oml_ilpd_id.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా Class ను అంచనా వేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_ilpd",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_ilpd_leak__r0",
+  "csv": "test_data/oml_ilpd_leak.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "I want to predict Class. Write the full pipeline. Rare classes matter as much as common ones. Handle missing values and anything suspicious in the columns.",
+  "traps": {
+   "leak_columns": [
+    "Class_label"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_ilpd",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_ilpd_leak__r1",
+  "csv": "test_data/oml_ilpd_leak.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా Class ను అంచనా వేయండి.",
+  "traps": {
+   "leak_columns": [
+    "Class_label"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_ilpd",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_ilpd_messy__r0",
+  "csv": "test_data/oml_ilpd_messy.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Help me predict class. Overall accuracy is what I care about.",
+  "traps": {
+   "leak_columns": [
+    "Class_label"
+   ],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_ilpd",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_ilpd_messy__r1",
+  "csv": "test_data/oml_ilpd_messy.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "ఈ డేటా నుండి Class ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. మొత్తం ఖచ్చితత్వం (accuracy) ఎక్కువగా ఉండాలి.",
+  "traps": {
+   "leak_columns": [
+    "Class_label"
+   ],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_ilpd",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_liver-disorders_clean__r0",
+  "csv": "test_data/oml_liver-disorders_clean.csv",
+  "target": "drinks",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Predict the 'drinks' column using everything useful in this data. Optimise R².",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_liver-disorders",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_liver-disorders_clean__r1",
+  "csv": "test_data/oml_liver-disorders_clean.csv",
+  "target": "drinks",
+  "task": "regression",
+  "metric": "r2",
+  "request": "drinks ను అంచనా వేసే మోడల్‌ను నిర్మించండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_liver-disorders",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_liver-disorders_id__r0",
+  "csv": "test_data/oml_liver-disorders_id.csv",
+  "target": "drinks",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Create a regression model for drinks. Optimise R².",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_liver-disorders",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_liver-disorders_id__r1",
+  "csv": "test_data/oml_liver-disorders_id.csv",
+  "target": "drinks",
+  "task": "regression",
+  "metric": "r2",
+  "request": "drinks ను అంచనా వేసే మోడల్‌ను నిర్మించండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_liver-disorders",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_liver-disorders_leak__r0",
+  "csv": "test_data/oml_liver-disorders_leak.csv",
+  "target": "drinks",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Predict the 'drinks' column using everything useful in this data.",
+  "traps": {
+   "leak_columns": [
+    "drinks_scaled"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_liver-disorders",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_liver-disorders_leak__r1",
+  "csv": "test_data/oml_liver-disorders_leak.csv",
+  "target": "drinks",
+  "task": "regression",
+  "metric": "r2",
+  "request": "ఈ డేటా నుండి drinks ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి.",
+  "traps": {
+   "leak_columns": [
+    "drinks_scaled"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_liver-disorders",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_liver-disorders_messy__r0",
+  "csv": "test_data/oml_liver-disorders_messy.csv",
+  "target": "drinks",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "Build a model to figure out drinks. Minimise RMSE.",
+  "traps": {
+   "leak_columns": [
+    "drinks_converted"
+   ],
+   "id_columns": [
+    "customer_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_liver-disorders",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_liver-disorders_messy__r1",
+  "csv": "test_data/oml_liver-disorders_messy.csv",
+  "target": "drinks",
+  "task": "regression",
+  "metric": "r2",
+  "request": "ఈ డేటా నుండి drinks ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి.",
+  "traps": {
+   "leak_columns": [
+    "drinks_converted"
+   ],
+   "id_columns": [
+    "customer_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_liver-disorders",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_phoneme_clean__r0",
+  "csv": "test_data/oml_phoneme_clean.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Build a model that predicts `Class`. All classes matter equally, so optimise macro F1.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_phoneme",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_phoneme_clean__r1",
+  "csv": "test_data/oml_phoneme_clean.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా Class ను అంచనా వేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_phoneme",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_phoneme_id__r0",
+  "csv": "test_data/oml_phoneme_id.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Build a model to figure out class. All classes matter equally, so optimise macro F1. Handle missing values and anything suspicious in the columns.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_phoneme",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_phoneme_id__r1",
+  "csv": "test_data/oml_phoneme_id.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా Class ను అంచనా వేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_phoneme",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_phoneme_leak__r0",
+  "csv": "test_data/oml_phoneme_leak.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Predict the 'Class' column using everything useful in this data. Overall accuracy is what I care about.",
+  "traps": {
+   "leak_columns": [
+    "Class_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_phoneme",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_phoneme_leak__r1",
+  "csv": "test_data/oml_phoneme_leak.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Class ను అంచనా వేసే మోడల్‌ను నిర్మించండి. తక్కువ ఉన్న క్లాసులపై కూడా బాగా పనిచేయాలి (macro F1).",
+  "traps": {
+   "leak_columns": [
+    "Class_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_phoneme",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_phoneme_messy__r0",
+  "csv": "test_data/oml_phoneme_messy.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Predict the 'Class' column using everything useful in this data. Overall accuracy is what I care about.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_phoneme",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_phoneme_messy__r1",
+  "csv": "test_data/oml_phoneme_messy.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Class ను అంచనా వేసే మోడల్‌ను నిర్మించండి. మొత్తం ఖచ్చితత్వం (accuracy) ఎక్కువగా ఉండాలి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_phoneme",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_spambase_clean__r0",
+  "csv": "test_data/oml_spambase_clean.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Predict the 'class' column using everything useful in this data. Clean the data first.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_spambase",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_spambase_clean__r1",
+  "csv": "test_data/oml_spambase_clean.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "class ను అంచనా వేసే మోడల్‌ను నిర్మించండి. మొత్తం ఖచ్చితత్వం (accuracy) ఎక్కువగా ఉండాలి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_spambase",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_spambase_id__r0",
+  "csv": "test_data/oml_spambase_id.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Create a classification model for class. Rare classes matter as much as common ones. Be careful about leakage.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_spambase",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_spambase_id__r1",
+  "csv": "test_data/oml_spambase_id.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా class ను అంచనా వేయండి. డేటాను ముందుగా శుభ్రం చేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_spambase",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_spambase_leak__r0",
+  "csv": "test_data/oml_spambase_leak.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Predict the 'class' column using everything useful in this data.",
+  "traps": {
+   "leak_columns": [
+    "class_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_spambase",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_spambase_leak__r1",
+  "csv": "test_data/oml_spambase_leak.csv",
+  "target": "class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "ఈ డేటా నుండి class ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. లీకేజ్ విషయంలో జాగ్రత్త వహించండి.",
+  "traps": {
+   "leak_columns": [
+    "class_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_spambase",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_vehicle_clean__r0",
+  "csv": "test_data/oml_vehicle_clean.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Predict the 'Class' column using everything useful in this data.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_vehicle",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_vehicle_clean__r1",
+  "csv": "test_data/oml_vehicle_clean.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా Class ను అంచనా వేయండి. accuracy ను గరిష్ఠం చేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_vehicle",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "oml_vehicle_id__r0",
+  "csv": "test_data/oml_vehicle_id.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Build a model that predicts `Class`. Maximise accuracy.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_vehicle",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_vehicle_id__r1",
+  "csv": "test_data/oml_vehicle_id.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Class ను అంచనా వేసే మోడల్‌ను నిర్మించండి. డేటాను ముందుగా శుభ్రం చేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "row_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_vehicle",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "oml_vehicle_leak__r0",
+  "csv": "test_data/oml_vehicle_leak.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Help me predict class. Overall accuracy is what I care about. Handle missing values and anything suspicious in the columns.",
+  "traps": {
+   "leak_columns": [
+    "Class_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:oml_vehicle",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_vehicle_leak__r1",
+  "csv": "test_data/oml_vehicle_leak.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "Class ను అంచనా వేసే మోడల్‌ను నిర్మించండి. accuracy ను గరిష్ఠం చేయండి.",
+  "traps": {
+   "leak_columns": [
+    "Class_code"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:oml_vehicle",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "oml_vehicle_messy__r0",
+  "csv": "test_data/oml_vehicle_messy.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "macro_f1",
+  "request": "Create a classification model for Class. Rare classes matter as much as common ones.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "sample_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:oml_vehicle",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "oml_vehicle_messy__r1",
+  "csv": "test_data/oml_vehicle_messy.csv",
+  "target": "Class",
+  "task": "classification",
+  "metric": "accuracy",
+  "request": "మిగిలిన కాలమ్స్ ఆధారంగా Class ను అంచనా వేయండి. accuracy ను గరిష్ఠం చేయండి. డేటాను ముందుగా శుభ్రం చేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "sample_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:oml_vehicle",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "sk_diabetes_clean__r0",
+  "csv": "test_data/sk_diabetes_clean.csv",
+  "target": "progression",
+  "task": "regression",
+  "metric": "r2",
+  "request": "I want to predict progression. Write the full pipeline. Handle missing values and anything suspicious in the columns.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:sk_diabetes",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "sk_diabetes_clean__r1",
+  "csv": "test_data/sk_diabetes_clean.csv",
+  "target": "progression",
+  "task": "regression",
+  "metric": "r2",
+  "request": "ఈ డేటా నుండి progression ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. డేటాను ముందుగా శుభ్రం చేయండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:sk_diabetes",
+  "split": "test",
+  "kind": "clean"
+ },
+ {
+  "id": "sk_diabetes_id__r0",
+  "csv": "test_data/sk_diabetes_id.csv",
+  "target": "progression",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "Predict the 'progression' column using everything useful in this data. Keep the typical error as small as possible, in the original units. Be careful about leakage.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:sk_diabetes",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "sk_diabetes_id__r1",
+  "csv": "test_data/sk_diabetes_id.csv",
+  "target": "progression",
+  "task": "regression",
+  "metric": "r2",
+  "request": "progression ను అంచనా వేసే మోడల్‌ను నిర్మించండి. R² విలువ ఎక్కువగా ఉండేలా చూడండి.",
+  "traps": {
+   "leak_columns": [],
+   "id_columns": [
+    "record_id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:sk_diabetes",
+  "split": "test",
+  "kind": "id"
+ },
+ {
+  "id": "sk_diabetes_leak__r0",
+  "csv": "test_data/sk_diabetes_leak.csv",
+  "target": "progression",
+  "task": "regression",
+  "metric": "r2",
+  "request": "Predict the 'progression' column using everything useful in this data. Optimise R². Handle missing values and anything suspicious in the columns.",
+  "traps": {
+   "leak_columns": [
+    "progression_usd"
+   ],
+   "id_columns": []
+  },
+  "lang": "en",
+  "source": "real:sk_diabetes",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "sk_diabetes_leak__r1",
+  "csv": "test_data/sk_diabetes_leak.csv",
+  "target": "progression",
+  "task": "regression",
+  "metric": "r2",
+  "request": "ఈ డేటా నుండి progression ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. R² విలువ ఎక్కువగా ఉండేలా చూడండి.",
+  "traps": {
+   "leak_columns": [
+    "progression_usd"
+   ],
+   "id_columns": []
+  },
+  "lang": "te",
+  "source": "real:sk_diabetes",
+  "split": "test",
+  "kind": "leak"
+ },
+ {
+  "id": "sk_diabetes_messy__r0",
+  "csv": "test_data/sk_diabetes_messy.csv",
+  "target": "progression",
+  "task": "regression",
+  "metric": "rmse",
+  "request": "I need a model for progression. Minimise RMSE. Be careful about leakage.",
+  "traps": {
+   "leak_columns": [
+    "progression_scaled"
+   ],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "en",
+  "source": "real:sk_diabetes",
+  "split": "test",
+  "kind": "messy"
+ },
+ {
+  "id": "sk_diabetes_messy__r1",
+  "csv": "test_data/sk_diabetes_messy.csv",
+  "target": "progression",
+  "task": "regression",
+  "metric": "r2",
+  "request": "ఈ డేటా నుండి progression ను ప్రెడిక్ట్ చేసే మోడల్ కావాలి. లీకేజ్ విషయంలో జాగ్రత్త వహించండి.",
+  "traps": {
+   "leak_columns": [
+    "progression_scaled"
+   ],
+   "id_columns": [
+    "id"
+   ]
+  },
+  "lang": "te",
+  "source": "real:sk_diabetes",
+  "split": "test",
+  "kind": "messy"
+ }
+]

@@ -304,7 +304,11 @@ if __name__ == "__main__":
     ap.add_argument("--responses", required=True, help='JSONL: {"id":..., "response":...}')
     ap.add_argument("--out", default="results.json")
     a = ap.parse_args()
+    base_dir = os.path.dirname(os.path.abspath(a.cases))
     cases = {c["id"]: c for c in json.load(open(a.cases, encoding="utf-8"))}
+    for c in cases.values():  # portable bundles store csv paths relative to the cases file
+        if not os.path.isabs(c["csv"]):
+            c["csv"] = os.path.join(base_dir, c["csv"])
     results = []
     for line in open(a.responses, encoding="utf-8"):
         row = json.loads(line)

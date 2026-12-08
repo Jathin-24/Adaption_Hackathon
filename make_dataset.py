@@ -34,8 +34,11 @@ def build_variants(a):
     os.makedirs(os.path.join(a.out, "data"), exist_ok=True)
     out = []
 
-    def save(vid, df):
-        path = os.path.abspath(os.path.join(a.out, "data", f"{vid}.csv"))
+    os.makedirs(os.path.join(a.out, "test_data"), exist_ok=True)
+
+    def save(vid, df, split):
+        folder = "test_data" if split == "test" else "data"
+        path = os.path.abspath(os.path.join(a.out, folder, f"{vid}.csv"))
         df.to_csv(path, index=False)
         return path
 
@@ -50,7 +53,7 @@ def build_variants(a):
             if df.shape[1] > MAX_COLS_LISTED or infer_task(df[tgt]) != task:
                 continue
             vid = f"syn_{dom}_{k:03d}"
-            out.append(dict(id=vid, csv=save(vid, df), target=tgt, task=task, traps=traps,
+            out.append(dict(id=vid, csv=save(vid, df, split), target=tgt, task=task, traps=traps,
                             source=f"synthetic:{dom}", split=split, kind=kind))
 
     # real
@@ -69,7 +72,7 @@ def build_variants(a):
                 if df.shape[1] > MAX_COLS_LISTED:
                     continue
                 vid = f"{m['name']}_{kind}"
-                out.append(dict(id=vid, csv=save(vid, df), target=m["target"], task=m["task"], traps=traps,
+                out.append(dict(id=vid, csv=save(vid, df, split), target=m["target"], task=m["task"], traps=traps,
                                 source=f"real:{m['name']}", split=split, kind=kind))
     else:
         print(f"(no manifest at {man_path}; run build_bank.py for real datasets)")
@@ -156,7 +159,8 @@ def main():
         for r in train_rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     with open(os.path.join(a.out, "test_cases.json"), "w", encoding="utf-8") as f:
-        json.dump(test_cases, f, indent=1, ensure_ascii=False)
+        portable = [dict(c, csv=os.path.relpath(c["csv"], a.out).replace("\\", "/")) for c in test_cases]
+        json.dump(portable, f, indent=1, ensure_ascii=False)
     with open(os.path.join(a.out, "test_prompts.jsonl"), "w", encoding="utf-8") as f:
         for r in test_prompts:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

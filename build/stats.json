@@ -1,0 +1,24 @@
+{
+  "train_candidates": 1368,
+  "train_verified": 1188,
+  "verified_yield": 0.868,
+  "telugu_rows": 289,
+  "by_kind": {
+    "clean": 319,
+    "leak": 268,
+    "id": 273,
+    "messy": 328
+  },
+  "by_source_family": {
+    "synthetic": 931,
+    "real": 257
+  },
+  "test_cases": 146,
+  "teacher_ceiling_on_test": 0.938,
+  "top_rejection_reasons": [
+    [
+      "not competent",
+      173
+    ]
+  ]
+}
