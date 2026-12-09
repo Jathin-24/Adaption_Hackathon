@@ -50,9 +50,13 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--system-file", default=None)
     ap.add_argument("--load-4bit", action="store_true")
+    ap.add_argument("--vlm", action="store_true",
+                    help="load with AutoModelForImageTextToText (use if the adapter was trained on the multimodal class)")
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--max-new-tokens", type=int, default=1400)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--default-template", action="store_true",
+                    help="do not pass enable_thinking=False to the chat template (try if outputs look malformed)")
     a = ap.parse_args()
 
     tok = AutoTokenizer.from_pretrained(a.base, padding_side="left")
@@ -65,10 +69,19 @@ def main():
             load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16, bnb_4bit_quant_type="nf4")
     else:
         kw["torch_dtype"] = torch.float16  # T4 has no bfloat16
-    model = AutoModelForCausalLM.from_pretrained(a.base, **kw)
+    if a.vlm:
+        from transformers import AutoModelForImageTextToText as ModelCls
+    else:
+        ModelCls = AutoModelForCausalLM
+    model = ModelCls.from_pretrained(a.base, **kw)
     if a.adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, a.adapter)
+        active = sum(float(p.detach().float().abs().sum()) for n, p in model.named_parameters() if "lora_B" in n)
+        print(f"adapter check: sum|lora_B| = {active:.4f}", flush=True)
+        if active == 0:
+            raise SystemExit("ADAPTER NOT ACTIVE: lora_B is all zeros after loading (weights did not load). "
+                             "Run check_adapter.py, and try --vlm. Refusing to generate untrained output.")
     model.eval()
 
     system = open(a.system_file, encoding="utf-8").read().strip() if a.system_file else None
@@ -78,6 +91,8 @@ def main():
 
     def render(prompt):
         msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
+        if a.default_template:
+            return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
         try:  # some templates (Qwen3.x) accept enable_thinking
             return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
         except TypeError:

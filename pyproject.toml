@@ -10,6 +10,7 @@ dependencies = [
     "liac-arff>=2.5.0",
     "numpy>=2.5.5",
     "pandas>=3.1.2",
+    "peft>=0.22.0",
     "scikit-learn>=1.9.1",
     "torch>=2.15.0",
     "transformers>=5.27.0",
