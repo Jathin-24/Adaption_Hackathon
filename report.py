@@ -21,6 +21,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", required=True)
     ap.add_argument("--results", required=True, nargs="+")
+    ap.add_argument("--common", action="store_true",
+                    help="compare only on prompt ids present in ALL results files (fair comparison)")
     a = ap.parse_args()
     cases = {c["id"]: c for c in load(a.cases)}
     groups = {
@@ -32,6 +34,10 @@ def main():
     }
     names = [p.split("/")[-1].replace(".json", "") for p in a.results]
     data = [load(p)["results"] for p in a.results]
+    if a.common:
+        shared = set.intersection(*[{r["id"] for r in d} for d in data])
+        data = [[r for r in d if r["id"] in shared] for d in data]
+        print(f"(--common: comparing on the {len(shared)} prompts present in every file)\n")
     print(f"{'pass rate':34}" + "".join(f"{n:>16}" for n in names))
     for gname, fn in groups.items():
         keys = sorted({fn(cases[r["id"]]) for r in data[0] if r["id"] in cases})

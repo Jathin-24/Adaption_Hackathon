@@ -42,6 +42,16 @@ def done_ids(path: str) -> set:
     return ids
 
 
+def pick_rows(rows, limit=None, sample=None, seed=0):
+    """--sample N: seeded random sample (covers every source/domain); --limit N: first N rows."""
+    import random
+    if sample:
+        rows = random.Random(seed).sample(rows, min(sample, len(rows)))
+    if limit:
+        rows = rows[:limit]
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True)
@@ -56,7 +66,9 @@ def main():
                     help="load with AutoModelForImageTextToText (use if the adapter was trained on the multimodal class)")
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--max-new-tokens", type=int, default=1400)
-    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--limit", type=int, default=None, help="first N prompts (NOTE: file order is not random)")
+    ap.add_argument("--sample", type=int, default=None, help="seeded random sample of N prompts")
+    ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--default-template", action="store_true",
                     help="do not pass enable_thinking=False to the chat template (try if outputs look malformed)")
     a = ap.parse_args()
@@ -88,8 +100,7 @@ def main():
 
     system = open(a.system_file, encoding="utf-8").read().strip() if a.system_file else None
     rows = [json.loads(l) for l in open(a.prompts, encoding="utf-8")]
-    if a.limit:
-        rows = rows[: a.limit]
+    rows = pick_rows(rows, a.limit, a.sample, a.seed)
 
     def render(prompt):
         msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]

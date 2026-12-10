@@ -35,6 +35,30 @@ def prepare_jsonl(src: str, dst: str):
     return n
 
 
+def extract_archive(path: str, out_dir: str) -> str:
+    """Extract a checkpoint archive that may be gzip, zstd or plain tar (sniffed from
+    the file header, not the extension). Returns the folder holding adapter_config.json."""
+    import tarfile
+    os.makedirs(out_dir, exist_ok=True)
+    with open(path, "rb") as f:
+        magic = f.read(4)
+    if magic[:2] == b"\x1f\x8b":
+        with tarfile.open(path, "r:gz") as t:
+            t.extractall(out_dir)
+    elif magic == b"\x28\xb5\x2f\xfd":
+        import zstandard  # pip install zstandard
+        with open(path, "rb") as f, zstandard.ZstdDecompressor().stream_reader(f) as reader:
+            with tarfile.open(fileobj=reader, mode="r|") as t:
+                t.extractall(out_dir)
+    else:
+        with tarfile.open(path, "r:*") as t:
+            t.extractall(out_dir)
+    for root, _dirs, files in os.walk(out_dir):
+        if "adapter_config.json" in files:
+            return root
+    raise SystemExit(f"extracted to {out_dir} but found no adapter_config.json; inspect the folder")
+
+
 def cmd_upload(client, a):
     src = os.path.join(a.build, "train.jsonl")
     dst = os.path.join(a.build, "train_upload.jsonl")
@@ -67,7 +91,7 @@ def cmd_train(client, a):
         model=a.model,
         training_method="instruction",
         max_iterations=a.max_iterations,
-        idempotency_key=f"armA-{a.dataset_id}-{a.model}-{a.max_iterations}",
+        idempotency_key=f"{a.tag}-{a.dataset_id}-{a.model}-{a.max_iterations}",
         # no augmentation rows: they would add unverified data to the verified arm
     )
     print("run id:", run.id, "| status:", run.status, "| method:", getattr(run, "training_method", "?"))
@@ -91,7 +115,9 @@ def cmd_download(client, a):
     out = a.out
     with client.autoscientist.with_streaming_response.download(run.id) as resp:
         resp.stream_to_file(out)
-    print("saved", out, "- extract with:  tar xf", out, "-C best-checkpoint")
+    print("saved", out)
+    adapter_dir = extract_archive(out, a.extract_to)
+    print("adapter folder (use as --adapter):", adapter_dir)
 
 
 def main():
@@ -105,15 +131,23 @@ def main():
     t.add_argument("--dataset-id", required=True)
     t.add_argument("--model", default=DEFAULT_MODEL)
     t.add_argument("--max-iterations", type=int, default=2)
+    t.add_argument("--tag", default="armA", help="label used in the idempotency key (use armB for Arm B)")
     t.add_argument("--yes", action="store_true")
     s = sub.add_parser("status")
     s.add_argument("--run-id", required=True)
     d = sub.add_parser("download")
     d.add_argument("--run-id", required=True)
     d.add_argument("--out", default="best-checkpoint.tgz")
+    d.add_argument("--extract-to", default="best-checkpoint")
+    x = sub.add_parser("extract", help="extract an already-downloaded archive")
+    x.add_argument("--file", default="best-checkpoint.tgz")
+    x.add_argument("--extract-to", default="best-checkpoint")
     a = ap.parse_args()
-    if not os.environ.get("ADAPTION_API_KEY"):
+    if a.cmd != "extract" and not os.environ.get("ADAPTION_API_KEY"):
         sys.exit("Set ADAPTION_API_KEY first.")
+    if a.cmd == "extract":  # no API needed
+        print("adapter folder (use as --adapter):", extract_archive(a.file, a.extract_to))
+        return
     client = Adaption()
     {"upload": cmd_upload, "train": cmd_train, "status": cmd_status, "download": cmd_download}[a.cmd](client, a)
 
