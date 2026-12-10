@@ -28,6 +28,8 @@ def main():
     ap.add_argument("--load-4bit", action="store_true", help="4-bit base model (for GPUs with ~6 GB)")
     ap.add_argument("--prompts", default="build/test_prompts.jsonl")
     ap.add_argument("--n-tokens", type=int, default=120)
+    ap.add_argument("--file-only", action="store_true",
+                    help="CPU only, no model download: just inspect the adapter file (about 10 seconds)")
     a = ap.parse_args()
 
     # 1) what is in the adapter file itself
@@ -49,6 +51,15 @@ def main():
         print(f"sum|lora_B| in FILE = {file_b:.4f} over {n_b} tensors (0 would mean nothing was learned)")
     except Exception:
         traceback.print_exc()
+
+    if file_b is not None:
+        if file_b == 0:
+            print("FILE VERDICT: lora_B is all zeros, so training changed nothing. Retraining/rethinking is needed.")
+        else:
+            print("FILE VERDICT: the adapter contains real learned weights. Training did change the model; "
+                  "a 0% score would then be a loading/prompt-format problem, NOT a training problem.")
+    if a.file_only:
+        return
 
     # 2) load base + adapter, compare
     stage("2. load base model + adapter")
