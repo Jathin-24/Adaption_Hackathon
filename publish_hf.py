@@ -71,6 +71,9 @@ def model_card(a, stats, tlog, cfg):
     total = sum(fam.values()) or None
     syn = f"{fam.get('synthetic', 0) / total * 100:.0f}%" if total else "most"
     ceiling = (stats or {}).get("teacher_ceiling_on_test")
+    trained_on = (cfg or {}).get("base_model_name_or_path")
+    base_note = (f"\n\nThe adapter config lists `{trained_on}` as its training base; this card uses `{a.base}`."
+                 if trained_on and trained_on != a.base else "")
     r = (cfg or {}).get("r", "?")
     alpha = (cfg or {}).get("lora_alpha", "?")
     log = (f"Training log: {tlog['steps']} steps, {tlog['epochs']} epochs, loss {tlog['first_loss']} -> {tlog['last_loss']}.\n"
@@ -99,13 +102,14 @@ Built for the Adaption *Adaptive Intelligence Challenge*. Trained with Adaption 
 - Adapter: LoRA r={r}, alpha={alpha}. {log}
 ## Usage
 ```python
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForImageTextToText, AutoTokenizer
 from peft import PeftModel
-base = AutoModelForCausalLM.from_pretrained("{a.base}", device_map="auto")
+tok = AutoTokenizer.from_pretrained("{a.repo_id}")   # training-time chat template
+base = AutoModelForImageTextToText.from_pretrained("{a.base}", device_map="auto")
 model = PeftModel.from_pretrained(base, "{a.repo_id}")
 ```
 The prompt must follow the profile format produced by `profiler.py` in the project repo{f' ({a.code_url})' if a.code_url else ''}.
-**Note:** Qwen3.5 may be a multimodal class; if the adapter does not appear to take effect, load the base with `AutoModelForImageTextToText` so the weight names match, and verify that outputs start with `ASSUMPTIONS`.
+**Important:** the adapter's weight names contain `language_model`, so the base must be loaded as the multimodal class (`AutoModelForImageTextToText`). Loading it with `AutoModelForCausalLM` can silently leave the adapter inactive. Verify that outputs start with `ASSUMPTIONS`.{base_note}
 
 ## Limitations
 - Tabular classification/regression from a single CSV only. Not a general coding model.

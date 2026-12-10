@@ -25,6 +25,7 @@ def main():
     ap.add_argument("--base", required=True)
     ap.add_argument("--adapter", required=True)
     ap.add_argument("--vlm", action="store_true", help="load with AutoModelForImageTextToText")
+    ap.add_argument("--tokenizer", default=None, help="tokenizer source (e.g. the adapter folder)")
     ap.add_argument("--load-4bit", action="store_true", help="4-bit base model (for GPUs with ~6 GB)")
     ap.add_argument("--prompts", default="build/test_prompts.jsonl")
     ap.add_argument("--n-tokens", type=int, default=120)
@@ -67,7 +68,7 @@ def main():
     try:
         from peft import PeftModel
         from transformers import AutoTokenizer
-        tok = AutoTokenizer.from_pretrained(a.base, padding_side="left")
+        tok = AutoTokenizer.from_pretrained(a.tokenizer or a.base, padding_side="left")
         if a.vlm:
             from transformers import AutoModelForImageTextToText as Cls
         else:

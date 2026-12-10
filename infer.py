@@ -46,6 +46,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True)
     ap.add_argument("--adapter", default=None, help="directory with adapter_model.safetensors")
+    ap.add_argument("--tokenizer", default=None,
+                    help="tokenizer/chat-template source; pass the adapter folder to use the exact training-time template")
     ap.add_argument("--prompts", default="build/test_prompts.jsonl")
     ap.add_argument("--out", required=True)
     ap.add_argument("--system-file", default=None)
@@ -59,7 +61,7 @@ def main():
                     help="do not pass enable_thinking=False to the chat template (try if outputs look malformed)")
     a = ap.parse_args()
 
-    tok = AutoTokenizer.from_pretrained(a.base, padding_side="left")
+    tok = AutoTokenizer.from_pretrained(a.tokenizer or a.base, padding_side="left")
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     kw = dict(device_map="auto")
